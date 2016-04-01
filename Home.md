@@ -43,6 +43,8 @@ if iothub then
 		if not result then
 			print('Error in sending message ' .. errorMessage)
 		end
+		-- now call the worker to see if we have any messages to read
+		iothub:listen(1)
 	end
 	iothub:disconnect()
 end
