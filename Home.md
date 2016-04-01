@@ -5,6 +5,10 @@ __Simple example in using the lua library to send and receive messages via Azure
 ```lua
 #!/usr/bin/env lua
 
+-- You will need to set your own device id and shared access key for this code to work
+local connectionString = 'HostName=hostname.azure-devices.net;DeviceId=deviceId;SharedAccessKey=????'
+
+
 local luaazureiothub = require 'luaazureiothub'
 
 local processRead = function(message)
@@ -23,8 +27,6 @@ local processSendConfirmation = function(status, message)
 	print(message)
 end
 
--- You will need to set your own device id and shared access key for this code to work
-local connectionString = 'HostName=hostname.azure-devices.net;DeviceId=deviceId;SharedAccessKey=????'
 local iothub, errorMessage = luaazureiothub.connect(connectionString, 'amqp', processRead, processSendConfirmation)
 if iothub then
 	-- loop around and send out a test message
