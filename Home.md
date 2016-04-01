@@ -6,23 +6,39 @@ Welcome to the lua-azure-iot-hub wiki!
 local luaazureiothub = require 'luaazureiothub'
 
 local processRead = function(message)
-  print("received a message:")
-  print(message)
-  return luaazureiothub.messageReceive.ACCEPTED
+	print("received a message:")
+	print(message)
+	return luaazureiothub.messageReceive.ACCEPTED
 end
 
 local processSendConfirmation = function(status, message)
-  -- called when the message has been sent or has an error
-  if status == luaazureiothub.messageSend.OK then
-	print('RX message ack')
-  else
-	print('RX message error:' .. status)
-  end
-  print(message)
+	-- called when the message has been sent or has an error
+	if status == luaazureiothub.messageSend.OK then
+		print('RX message ack')
+	else
+		print('RX message error:' .. status)
+	end
+	print(message)
 end
 
 local connectionString = 'HostName=hostname.azure-devices.net;DeviceId=deviceId;SharedAccessKey=????'
 local iothub, errorMessage = luaazureiothub.connect(connectionString, 'amqp', processRead, processSendConfirmation)
+if iothub then
+	for index = 1, 10 do
+		message = {
+			text = 'Test message ' .. index,
+			property = {
+				index = index,
+				messageType = 'test',
+			}
+		}
+		local result, errorMessage = iothub:sendMessage(message)
+		if not result then
+			print('Error in sending message ' .. errorMessage)
+		end
+	end
+	iothub:disconnect()
+end
 ```
 
 For more information see the  [manual](https://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/billbsing/lua-azure-iot-hub/manual.html)
