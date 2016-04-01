@@ -3,6 +3,8 @@ Welcome to the lua-azure-iot-hub wiki!
 __Simple example in using the lua library to send and receive messages via Azure Iot Hub__
 
 ```lua
+#!/usr/bin/env lua
+
 local luaazureiothub = require 'luaazureiothub'
 
 local processRead = function(message)
