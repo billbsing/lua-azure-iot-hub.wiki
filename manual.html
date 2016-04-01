@@ -78,7 +78,7 @@ access the Azure Iot Hub.</p>
 <table class="function_list">
 	<tr>
 	<td class="name" nowrap><a href="#iotHub">iotHub</a></td>
-	<td class="summary">IotHub object, returned by the <a href="index.html#connect">connect</a> function</td>
+	<td class="summary">IotHub object, returned by the <a href="manual.html#connect">connect</a> function</td>
 	</tr>
 	<tr>
 	<td class="name" nowrap><a href="#message">message</a></td>
@@ -123,11 +123,11 @@ access the Azure Iot Hub.</p>
 <table class="function_list">
 	<tr>
 	<td class="name" nowrap><a href="#clientResult">clientResult</a></td>
-	<td class="summary">Static values to define the returned error code from the call to <a href="index.html#iotHub:sendMessage">sendMessage</a> function.</td>
+	<td class="summary">Static values to define the returned error code from the call to <a href="manual.html#iotHub:sendMessage">sendMessage</a> function.</td>
 	</tr>
 	<tr>
 	<td class="name" nowrap><a href="#contentType">contentType</a></td>
-	<td class="summary">Static values to define the message content type in the <a href="index.html#message">message</a> table.</td>
+	<td class="summary">Static values to define the message content type in the <a href="manual.html#message">message</a> table.</td>
 	</tr>
 	<tr>
 	<td class="name" nowrap><a href="#messageReceive">messageReceive</a></td>
@@ -139,7 +139,7 @@ access the Azure Iot Hub.</p>
 	</tr>
 	<tr>
 	<td class="name" nowrap><a href="#sendStatus">sendStatus</a></td>
-	<td class="summary">Static values to define the send status returned by the <a href="index.html#iotHub:getSendStatus">getSendStatus</a> function.</td>
+	<td class="summary">Static values to define the send status returned by the <a href="manual.html#iotHub:getSendStatus">getSendStatus</a> function.</td>
 	</tr>
 </table>
 
@@ -170,12 +170,12 @@ access the Azure Iot Hub.</p>
         </li>
         <li><span class="parameter">processRead</span>
             <span class="types"><span class="type">function</span></span>
-         Function to process read messages, see the callback function <a href="index.html#processRead">processRead</a>.
+         Function to process read messages, see the callback function <a href="manual.html#processRead">processRead</a>.
          (<em>default</em> nil)
         </li>
         <li><span class="parameter">processSent</span>
             <span class="types"><span class="type">function</span></span>
-         Function to process reply after sending a message, see the callback function <a href="index.html#processSent">processSent</a>.
+         Function to process reply after sending a message, see the callback function <a href="manual.html#processSent">processSent</a>.
          (<em>default</em> nil)
         </li>
     </ul>
@@ -183,7 +183,7 @@ access the Azure Iot Hub.</p>
     <h3>Returns:</h3>
     <ol>
         <li>
-           <span class="types"><a class="type" href="index.html#iotHub">iotHub</a></span>
+           <span class="types"><a class="type" href="manual.html#iotHub">iotHub</a></span>
         object table if successfully connected to the IotHub.</li>
         <li>
            <span class="types"><span class="type">false,</span></span>
@@ -266,7 +266,7 @@ access the Azure Iot Hub.</p>
     <strong>iotHub</strong>
     </dt>
     <dd>
-    IotHub object, returned by the <a href="index.html#connect">connect</a> function
+    IotHub object, returned by the <a href="manual.html#connect">connect</a> function
 
 
     <h3>Fields:</h3>
@@ -277,23 +277,23 @@ access the Azure Iot Hub.</p>
         </li>
         <li><span class="parameter">disconnect</span>
             <span class="types"><span class="type">function</span></span>
-         <a href="index.html#iotHub:disconnect">disconnect</a> Disconnects from the IotHub.
+         <a href="manual.html#iotHub:disconnect">disconnect</a> Disconnects from the IotHub.
         </li>
         <li><span class="parameter">sendMessage</span>
             <span class="types"><span class="type">function</span></span>
-         <a href="index.html#iotHub:sendMessage">sendMessage</a> Sends out a message.
+         <a href="manual.html#iotHub:sendMessage">sendMessage</a> Sends out a message.
         </li>
         <li><span class="parameter">getSendStatus</span>
             <span class="types"><span class="type">function</span></span>
-         <a href="index.html#iotHub:getSendStatus">getSendStatus</a> Returns the current sending status.
+         <a href="manual.html#iotHub:getSendStatus">getSendStatus</a> Returns the current sending status.
         </li>
         <li><span class="parameter">lastMessageReceiveTime</span>
             <span class="types"><span class="type">function</span></span>
-         <a href="index.html#iotHub:lastMessageReceiveTime">lastMessageReceiveTime</a> Returns the last time a message was received.
+         <a href="manual.html#iotHub:lastMessageReceiveTime">lastMessageReceiveTime</a> Returns the last time a message was received.
         </li>
         <li><span class="parameter">loop</span>
             <span class="types"><span class="type">function</span></span>
-         <a href="index.html#iotHub:loop">loop</a> Loops around the message queue completing sending and receiving messages.
+         <a href="manual.html#iotHub:loop">loop</a> Loops around the message queue completing sending and receiving messages.
         </li>
     </ul>
 
@@ -309,7 +309,7 @@ access the Azure Iot Hub.</p>
     <dd>
     Message table used for sending or receiving via the Azure IotHub. </p>
 
-<p>On sending a message, you need to only fill in the <strong>text</strong> field before passing this table to the <a href="index.html#iotHub:sendMessage">sendMessage</a> function.</p>
+<p>On sending a message, you need to only fill in the <strong>text</strong> field before passing this table to the <a href="manual.html#iotHub:sendMessage">sendMessage</a> function.</p>
 
 <p>On receving a message the <strong>text</strong>, <strong>contentType</strong> and <strong>length</strong> will have values, other fields will be set if they are present in the message.
 
@@ -339,7 +339,7 @@ contentType.STRING    Always encode using string encoding.
         </li>
         <li><span class="parameter">id</span>
             <span class="types"><a class="type" href="http://www.lua.org/manual/5.1/manual.html#5.4">string,nil</a></span>
-         Message id, if set to nil, then the <a href="index.html#iotHub:sendMessage">sendMessage</a> function will automatically assign a random uuid
+         Message id, if set to nil, then the <a href="manual.html#iotHub:sendMessage">sendMessage</a> function will automatically assign a random uuid
         </li>
         <li><span class="parameter">correlationId</span>
             <span class="types"><a class="type" href="http://www.lua.org/manual/5.1/manual.html#5.4">string,nil</a></span>
@@ -401,14 +401,14 @@ These functions are called from the library to send back data and return status 
     </dt>
     <dd>
     Callback function to read messages sent from the IotHub.
-You need to create a function with these parameters and pass the function as a parameter to the <a href="index.html#connect">connect</a> function.
+You need to create a function with these parameters and pass the function as a parameter to the <a href="manual.html#connect">connect</a> function.
 
 
     <h3>Parameters:</h3>
     <ul>
         <li><span class="parameter">message</span>
-            <span class="types"><a class="type" href="index.html#message">message</a></span>
-         The <a href="index.html#message">message</a> table sent from the IotHub.
+            <span class="types"><a class="type" href="manual.html#message">message</a></span>
+         The <a href="manual.html#message">message</a> table sent from the IotHub.
         </li>
     </ul>
 
@@ -416,7 +416,7 @@ You need to create a function with these parameters and pass the function as a p
     <ol>
 
            <span class="types"><span class="type">integer</span></span>
-        You can return values from the static table <a href="index.html#messageReceive">messageReceive</a>, to accept or reject the message.
+        You can return values from the static table <a href="manual.html#messageReceive">messageReceive</a>, to accept or reject the message.
 If you do not return a valid integer then the library will return messageReceive.ACCEPTED as default.
     </ol>
 
@@ -430,19 +430,19 @@ If you do not return a valid integer then the library will return messageReceive
     </dt>
     <dd>
     Callback function to accept a sent message.
-You need to create a function with these parameters and pass the function as a parameter to the <a href="index.html#connect">connect</a> function.
+You need to create a function with these parameters and pass the function as a parameter to the <a href="manual.html#connect">connect</a> function.
 
 
     <h3>Parameters:</h3>
     <ul>
         <li><span class="parameter">status</span>
             <span class="types"><span class="type">integer</span></span>
-         The status of the sent message, see the static table <a href="index.html#messageSend">messageSend</a> for the possible values.
+         The status of the sent message, see the static table <a href="manual.html#messageSend">messageSend</a> for the possible values.
         </li>
         <li><span class="parameter">message</span>
-            <span class="types"><a class="type" href="index.html#message">message</a></span>
-         A copy of the <a href="index.html#message">message</a> that has been sent. This message has been re-encoded from the C library
-so it will not have any extra fields added when used in the <a href="index.html#iotHub:sendMessage">sendMessage</a> function.
+            <span class="types"><a class="type" href="manual.html#message">message</a></span>
+         A copy of the <a href="manual.html#message">message</a> that has been sent. This message has been re-encoded from the C library
+so it will not have any extra fields added when used in the <a href="manual.html#iotHub:sendMessage">sendMessage</a> function.
         </li>
     </ul>
 
@@ -454,7 +454,7 @@ so it will not have any extra fields added when used in the <a href="index.html#
 </dl>
     <h2><a name="IotHub_Class"></a>IotHub Class </h2>
 
-This class is returned by the <a href="index.html#connect">connect</a> function.
+This class is returned by the <a href="manual.html#connect">connect</a> function.
     <dl class="function">
     <dt>
     <a name = "iotHub:disconnect"></a>
@@ -489,7 +489,7 @@ This class is returned by the <a href="index.html#connect">connect</a> function.
     <ol>
         <li>
            <span class="types"><span class="type">integer</span></span>
-        status of the current send process, see the <a href="index.html#sendStatus">sendStatus</a> table.</li>
+        status of the current send process, see the <a href="manual.html#sendStatus">sendStatus</a> table.</li>
         <li>
            <span class="types"><span class="type">boolean,string</span></span>
 
@@ -538,7 +538,7 @@ This class is returned by the <a href="index.html#connect">connect</a> function.
     <dd>
     Loop around the event queue to process sending and receiving of messages. </p>
 
-<p>You will need to call this if you whish to receive any messages and or if you have sent a message using <a href="index.html#iotHub:sendMessage">sendMessage</a>
+<p>You will need to call this if you whish to receive any messages and or if you have sent a message using <a href="manual.html#iotHub:sendMessage">sendMessage</a>
 setting the timoutSeconds to 0.
 
 
@@ -580,7 +580,7 @@ value to &lt;=0 then the loop will process only one cycle and return.
     <ul>
         <li><span class="parameter">message</span>
             <span class="types"><a class="type" href="http://www.lua.org/manual/5.1/manual.html#5.5">table,string</a></span>
-         Mesasge to send, this field can be a string or a <a href="index.html#message">message</a>  table. If you use a string then
+         Mesasge to send, this field can be a string or a <a href="manual.html#message">message</a>  table. If you use a string then
 message sent will be a simple message with string encoding.
         </li>
         <li><span class="parameter">timeoutSeconds</span>
@@ -588,7 +588,7 @@ message sent will be a simple message with string encoding.
          Number of seconds to wait for the Ack reply to be recieved from the IotHub</p>
 
 <p>if the timeoutSeconds == 0, then this function will return as soon as the message has been sent. It is up to the calling
-code to then call the <a href="index.html#iotHub:loop">loop</a> function to wait for the message ack to be sent back from the IotHub.
+code to then call the <a href="manual.html#iotHub:loop">loop</a> function to wait for the message ack to be sent back from the IotHub.
          (<em>default</em> 5)
         </li>
     </ul>
@@ -598,11 +598,11 @@ code to then call the <a href="index.html#iotHub:loop">loop</a> function to wait
         <li>
            <span class="types"><span class="type">boolean,integer</span></span>
         True if successfully sent the message, and the result code returned from the send confirmation.
-see the static <a href="index.html#messageSend">messageSend</a> table of possible values.</li>
+see the static <a href="manual.html#messageSend">messageSend</a> table of possible values.</li>
         <li>
            <span class="types"><span class="type">boolean,string,integer</span></span>
         False with the error message, and extra error code returned from the call to send message.
-See the static values in the table <a href="index.html#clientResult">clientResult</a> for the error codes returned.</li>
+See the static values in the table <a href="manual.html#clientResult">clientResult</a> for the error codes returned.</li>
     </ol>
 
 
@@ -619,7 +619,7 @@ These tables contain static values that are returned or set by the Azure IotHub 
     <strong>clientResult</strong>
     </dt>
     <dd>
-    Static values to define the returned error code from the call to <a href="index.html#iotHub:sendMessage">sendMessage</a> function.
+    Static values to define the returned error code from the call to <a href="manual.html#iotHub:sendMessage">sendMessage</a> function.
 
 
     <h3>Fields:</h3>
@@ -656,7 +656,7 @@ These tables contain static values that are returned or set by the Azure IotHub 
     <strong>contentType</strong>
     </dt>
     <dd>
-    Static values to define the message content type in the <a href="index.html#message">message</a> table.
+    Static values to define the message content type in the <a href="manual.html#message">message</a> table.
 
 
     <h3>Fields:</h3>
@@ -743,7 +743,7 @@ These tables contain static values that are returned or set by the Azure IotHub 
     <strong>sendStatus</strong>
     </dt>
     <dd>
-    Static values to define the send status returned by the <a href="index.html#iotHub:getSendStatus">getSendStatus</a> function.
+    Static values to define the send status returned by the <a href="manual.html#iotHub:getSendStatus">getSendStatus</a> function.
 
 
     <h3>Fields:</h3>
