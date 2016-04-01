@@ -27,6 +27,7 @@ end
 local connectionString = 'HostName=hostname.azure-devices.net;DeviceId=deviceId;SharedAccessKey=????'
 local iothub, errorMessage = luaazureiothub.connect(connectionString, 'amqp', processRead, processSendConfirmation)
 if iothub then
+	-- loop around and send out a test message
 	for index = 1, 10 do
 		message = {
 			text = 'Test message ' .. index,
