@@ -1,6 +1,6 @@
 Welcome to the lua-azure-iot-hub wiki!
 
-### Simple example in using the lua library to send and receive messages via Azure Iot Hub
+__Simple example in using the lua library to send and receive messages via Azure Iot Hub__
 
 ```lua
 local luaazureiothub = require 'luaazureiothub'
@@ -41,4 +41,4 @@ if iothub then
 end
 ```
 
-For more information see the  [manual](https://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/billbsing/lua-azure-iot-hub/manual.html)
+For more information see the  [online manual](https://htmlpreview.github.io/?https://raw.githubusercontent.com/wiki/billbsing/lua-azure-iot-hub/manual.html)
