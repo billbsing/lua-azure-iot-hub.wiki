@@ -23,6 +23,7 @@ local processSendConfirmation = function(status, message)
 	print(message)
 end
 
+-- You will need to set your own device id and shared access key for this code to work
 local connectionString = 'HostName=hostname.azure-devices.net;DeviceId=deviceId;SharedAccessKey=????'
 local iothub, errorMessage = luaazureiothub.connect(connectionString, 'amqp', processRead, processSendConfirmation)
 if iothub then
@@ -34,6 +35,7 @@ if iothub then
 				messageType = 'test',
 			}
 		}
+		-- send out message and wait for ack from server
 		local result, errorMessage = iothub:sendMessage(message)
 		if not result then
 			print('Error in sending message ' .. errorMessage)
